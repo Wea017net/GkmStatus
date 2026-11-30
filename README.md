@@ -21,7 +21,7 @@
 
 
 <p align="center">
-  <a href="https://github.com/Wea017net/GkmStatus/releases/download/v2.0.0/GkmStatus_win-x64_v2.0.0.zip"><img src="https://raw.githubusercontent.com/Wea017net/.github/refs/heads/main/GkmStatus/resources/download_win_ja.png" height="54px" alt="download">
+  <a href="https://github.com/Wea017net/GkmStatus/releases/download/v2.0.0/GkmStatus_win-x64_v2.0.0.zip"><img src="https://raw.githubusercontent.com/Wea017net/.github/refs/heads/main/GkmStatus/resources/download_win_ja.png" height="54px" alt="download"></a>
 </p>
 
 <p align="center">
@@ -29,12 +29,14 @@
   <img src="screenshots/discord_preview.png" height="500" alt="Discord Preview">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 </p>
 
-## 機能
+## 機能・特徴
 
-*   自身のプロデューサー名、プロデューサーレベル、P-ID を表示
-*   プロデュース中のアイドル（手動指定）や担当アイドルの名前を表示
-*   新規プレイヤーを誘導できるボタンの表示
-*   ゲームの起動状況を検知して自動で Discord に接続・切断（DMM GAMES版が対象）
+- 自身のプロデューサー名、プロデューサーレベル、P-ID を表示
+- プロデュース中のアイドル（手動指定）や担当アイドルの名前を表示
+- 新規プレイヤーを誘導できるボタンの表示
+- ゲームの起動状況を検知して自動で Discord に接続・切断（DMM GAMES版が対象）
+- ゲーム内部・本体に干渉せず、利用規約に抵触しない安心設計
+- バックグラウンドでの常駐動作を想定し、少ないメモリ使用量で動作（約 20 ~ 50 MB）  
 
 ## このプロジェクトの目的
 
@@ -53,7 +55,7 @@ DMM GAMES版学園アイドルマスターは Discord の認証済みゲーム�
 
 ## 動作環境
 
-*   Windows 10 64-bit / Windows 11 64-bit
+- Windows 10 64-bit / Windows 11 64-bit
 
 > [!NOTE]
 > ARM 版 Windows、macOS、Linuxでの動作はサポート対象外です。
@@ -68,8 +70,8 @@ Ver.1.2.0以降は、.NET Runtime 10.0を同梱したWindows x64版のみを配�
 
 ## 対応言語
 
-* 日本語 (ja)
-* English (en)
+- 日本語 (ja)
+- English (en)
 
 ## 使い方
 
@@ -88,11 +90,39 @@ Ver.1.2.0以降は、.NET Runtime 10.0を同梱したWindows x64版のみを配�
 > 
 > `システム起動時に実行` , `最小化した状態(システムトレイ内)で起動` , `gakumas.exeを監視して自動で接続/切断` の3つをオンにすることで、手動でアプリを起動・操作することなくステータスの表示・非表示ができるのでおすすめです。
 
+### gakumas.exe の起動・終了検知について
+
+`gakumas.exeを監視して自動で接続/切断` がオンのとき、学マステータスは次の処理だけを行います。
+
+- 3 秒ごとに、Windows の標準 API（.NET の `Process.GetProcessesByName`）で **`gakumas` という名前のプロセスが存在するかどうか** だけを確認します。
+- プロセスが見つからない状態から見つかる状態に変わったら Discord に接続し、見つかる状態から見つからない状態に変わったら Discord への表示を一時停止します。
+- 確認のために取得したプロセス情報はすぐに破棄し、保存も送信もしません。
+
+> [!IMPORTANT] 
+> ゲームに対して、次のことは**一切行いません**。
+> - ゲームのメモリの読み取り・書き換え
+> - ゲームへのコード（DLL など）の注入やフック
+> - ゲームのファイル・セーブデータ・通信内容の読み取りや改変
+> - ゲームのサーバーとの通信
+
+PLv やプロデュース中のアイドルなどの表示内容は、ゲームから自動で取得するのではなく、すべてユーザーがアプリに手動で入力する必要があります。
+`gakumas.exeを監視して自動で接続/切断` の設定をオフにした場合はプロセスの確認も行わず、接続・切断はすべて手動になります。
+
+### メモリ使用量について
+
+学マステータスはシステムトレイに常駐させたまま使うことを想定し、軽量に動作するよう設計しています。
+バックグラウンドでのメモリ使用量は **約 20 ~ 50 MB** です（使用環境により前後します）。
+
+- ブラウザエンジンなどを内蔵せず、Windows 標準の UI（Windows Forms）で動作します。
+- 常駐中の主な処理は、上記のプロセス確認と Discord のステータス更新だけです。
+
+現在のメモリ使用量は、設定 → `メモリ使用量を表示` をオンにすると、ウィンドウ下部のステータス欄で確認できます（タスクマネージャーの「メモリ」列と同じ値です）。
+
 ## 注意事項
 
 Discord の仕様により、外部リンクボタンの表示は自分で確認することができません。カスタムのボタン設定を使用して確認をしたい場合、他のアカウントからプロフィールを表示する必要があります。
 
-## 匿名の利用状況データ
+## 利用状況データの収集について
 
 利用状況データの送信は初回起動時に確認し、許可した場合だけ有効になります。送信するのはアプリ起動、手動でのDiscord接続開始、gakumas.exe監視によるDiscord接続開始の各イベント、アプリのバージョン、ランダムなインストールIDのSHA-256ハッシュです。名前、PLv、Discord ID、ゲーム内情報、設定内容は送信しません。送信先は第三者サービスの[TelemetryDeck](https://telemetrydeck.com/privacy/)です。
 

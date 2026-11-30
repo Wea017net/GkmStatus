@@ -31,10 +31,12 @@ An unofficial fan-made application that displays your THE iDOLM@STER Gakuen play
 
 ## Features
 
-* Displays your Producer Name, Producer Level (PLv), and P-ID.
-* Displays the idol you are currently producing (manual setting) or your favorite idol.
-* Displays a custom button to redirect new players to the game.
-* Automatically connects/disconnects to Discord by detecting the game's launch status (for the DMM GAMES version).
+- Displays your Producer Name, Producer Level (PLv), and P-ID.
+- Displays the idol you are currently producing (manual setting) or your favorite idol.
+- Displays a custom button to redirect new players to the game.
+- Automatically connects/disconnects to Discord by detecting the game's launch status (for the DMM GAMES version).
+- Safe by design: it never interferes with the game's internals or the game itself, and does not violate the Terms of Service.
+- Designed to run in the background with low memory usage (about 20–50 MB).
 
 ## Purpose of this Project
 
@@ -52,7 +54,7 @@ We hope that displaying player information in the activity will encourage commun
 
 ## System Requirements
 
-* Windows 10 64-bit / Windows 11 64-bit
+- Windows 10 64-bit / Windows 11 64-bit
 
 > [!NOTE]
 > Running on Windows on ARM, macOS, or Linux is not supported.
@@ -67,8 +69,8 @@ Run `GkmStatus.exe` directly without installing .NET Runtime 10.0 separately; th
 
 ## Supported Languages
 
-* Japanese (ja)
-* English (en)
+- Japanese (ja)
+- English (en)
 
 ## How to Use
 
@@ -86,11 +88,39 @@ Run `GkmStatus.exe` directly without installing .NET Runtime 10.0 separately; th
 > 
 > I recommend enabling all three settings: `Run at system startup`, `Start minimized in tray`, and `Monitor gakumas.exe and auto connect/disconnect`. This allows you to show and hide your status without having to manually open or operate the app.
 
+### About gakumas.exe Launch/Exit Detection
+
+When `Monitor gakumas.exe and auto connect/disconnect` is enabled, GkmStatus does only the following:
+
+- Every 3 seconds, it uses a standard Windows API (.NET's `Process.GetProcessesByName`) **only to check whether a process named `gakumas` exists**.
+- When the process changes from not found to found, it connects to Discord; when it changes from found to not found, it pauses the Discord display.
+- The process information retrieved for this check is discarded immediately and is never saved or sent anywhere.
+
+> [!IMPORTANT]
+> GkmStatus **never** does any of the following to the game:
+> - Read or modify the game's memory
+> - Inject code (such as DLLs) into the game or hook it
+> - Read or modify the game's files, save data, or network traffic
+> - Communicate with the game's servers
+
+Displayed information such as your PLv and the idol you are producing is not retrieved automatically from the game; you need to enter all of it in the app manually.
+If you turn off `Monitor gakumas.exe and auto connect/disconnect`, the app does not check processes at all, and connecting/disconnecting is fully manual.
+
+### About Memory Usage
+
+GkmStatus is designed to stay lightweight, assuming it will be kept running in the system tray.
+Memory usage in the background is **about 20–50 MB** (varies depending on your environment).
+
+- It runs on the standard Windows UI (Windows Forms) without bundling a browser engine or similar.
+- While running in the background, its main tasks are only the process check described above and Discord status updates.
+
+You can check the current memory usage by enabling Settings → `Show memory usage`; it appears in the status bar at the bottom of the window (the same value as the "Memory" column in Task Manager).
+
 ## Important Notes
 
 Due to Discord's specifications, you cannot click or verify your own external link buttons on your own profile. If you want to check how your custom buttons look and work, you will need to view your profile from a different Discord account.
 
-## Anonymous Usage Data
+## About Usage Data Collection
 
 Usage data sharing is requested on first launch and remains disabled unless you allow it. The app sends app launch, manual Discord connection start, and Discord connection start triggered by gakumas.exe monitoring events, the app version, and a SHA-256 hash of a randomly generated installation ID. It does not send your name, producer level, Discord ID, game information, or settings. Data is sent to the third-party service [TelemetryDeck](https://telemetrydeck.com/privacy/).
 
