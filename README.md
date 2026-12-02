@@ -21,7 +21,7 @@
 
 
 <p align="center">
-  <a href="https://github.com/Wea017net/GkmStatus/releases/download/v2.0.0/GkmStatus_win-x64_v2.0.0.zip"><img src="https://raw.githubusercontent.com/Wea017net/.github/refs/heads/main/GkmStatus/resources/download_win_ja.png" height="54px" alt="download"></a>
+  <a href="https://github.com/Wea017net/GkmStatus/releases/download/v2.0.0/GkmStatus_win-x64_v2.0.0.zip"><img src="https://raw.githubusercontent.com/Wea017net/.github/refs/heads/main/GkmStatus/resources/download_win_ja.webp" height="60px" alt="download"></a>
 </p>
 
 <p align="center">
